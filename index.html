@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Shoot.io — Space Shooter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="start-content">
+      <div class="logo-glow">SHOOT.IO</div>
+      <p class="subtitle">survive the cosmos</p>
+      <div class="controls-hint">
+        <span>← drag to move →</span>
+        <span>tap bombs to throw</span>
+      </div>
+      <button id="btn-start" class="btn-primary">LAUNCH</button>
+      <div class="version">v1.0</div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-left">
+        <div id="score-display">
+          <span class="hud-label">SCORE</span>
+          <span id="score">0</span>
+        </div>
+        <div id="wave-display">
+          <span class="hud-label">WAVE</span>
+          <span id="wave">1</span>
+        </div>
+      </div>
+      <div id="hud-center">
+        <div id="lives-display"></div>
+        <div id="shield-bar-wrap">
+          <div id="shield-bar"></div>
+        </div>
+      </div>
+      <div id="hud-right">
+        <div id="fire-rate-display">
+          <span class="hud-label">FIRE</span>
+          <span id="fire-rate">1x</span>
+        </div>
+        <div id="inventory-display">
+          <div id="bomb-slot" class="inv-slot" title="Bomb (tap to throw)">
+            <span class="inv-icon">💣</span>
+            <span id="bomb-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Powerup notification -->
+    <div id="powerup-toast"></div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameover-screen" class="screen">
+    <div class="stars-bg"></div>
+    <div class="gameover-content">
+      <div class="go-title">GAME OVER</div>
+      <div class="go-stats">
+        <div class="stat-row">
+          <span>FINAL SCORE</span>
+          <span id="final-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span>WAVE REACHED</span>
+          <span id="final-wave">1</span>
+        </div>
+        <div class="stat-row">
+          <span>ENEMIES KILLED</span>
+          <span id="final-kills">0</span>
+        </div>
+        <div class="stat-row">
+          <span>TIME SURVIVED</span>
+          <span id="final-time">0s</span>
+        </div>
+      </div>
+      <button id="btn-restart" class="btn-primary">TRY AGAIN</button>
+      <button id="btn-menu" class="btn-secondary">MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/powerups.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
